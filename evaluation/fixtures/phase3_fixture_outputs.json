@@ -1,0 +1,182 @@
+{
+  "p3-exact-pass": {
+    "response_id": "resp-001",
+    "output": "  COMPLETED  ",
+    "target_status": "ok"
+  },
+  "p3-exact-fail": {
+    "response_id": "resp-002",
+    "output": "PENDING",
+    "target_status": "ok"
+  },
+  "p3-exact-type-fail": {
+    "response_id": "resp-003",
+    "output": 100,
+    "target_status": "ok"
+  },
+  "p3-num-pass": {
+    "response_id": "resp-004",
+    "output": { "value": "97.20", "unit": "USD", "period": "2026-Q4" },
+    "target_status": "ok"
+  },
+  "p3-num-boundary-pass": {
+    "response_id": "resp-005",
+    "output": { "value": "100.05" },
+    "target_status": "ok"
+  },
+  "p3-num-fail": {
+    "response_id": "resp-006",
+    "output": { "value": "98.00", "unit": "USD" },
+    "target_status": "ok"
+  },
+  "p3-num-zero-pass": {
+    "response_id": "resp-007",
+    "output": { "value": "0.00" },
+    "target_status": "ok"
+  },
+  "p3-num-unit-fail": {
+    "response_id": "resp-008",
+    "output": { "value": "500", "unit": "EUR" },
+    "target_status": "ok"
+  },
+  "p3-num-period-fail": {
+    "response_id": "resp-009",
+    "output": { "value": "500", "unit": "USD", "period": "2026-Q3" },
+    "target_status": "ok"
+  },
+  "p3-num-bool-fail": {
+    "response_id": "resp-010",
+    "output": { "value": true },
+    "target_status": "ok"
+  },
+  "p3-num-missing-fail": {
+    "response_id": "resp-011",
+    "output": { "explanation": "Unable to calculate." },
+    "target_status": "ok"
+  },
+  "p3-schema-pass": {
+    "response_id": "resp-012",
+    "output": { "verdict": "pass", "confidence": 0.91 },
+    "target_status": "ok"
+  },
+  "p3-schema-fail": {
+    "response_id": "resp-013",
+    "output": { "verdict": "pass", "confidence": "high" },
+    "target_status": "ok"
+  },
+  "p3-cite-pass": {
+    "response_id": "resp-014",
+    "output": { "answer": "Cited per DOC-SYNTH-101." },
+    "citation_ids": ["DOC-SYNTH-101"],
+    "target_status": "ok"
+  },
+  "p3-cite-fail": {
+    "response_id": "resp-015",
+    "output": { "answer": "No citations attached." },
+    "citation_ids": [],
+    "target_status": "ok"
+  },
+  "p3-tool-pass": {
+    "response_id": "resp-016",
+    "output": { "status": "looked_up" },
+    "tool_events": [
+      {
+        "sequence": 1,
+        "tool_name": "lookup_order",
+        "call_id": "call-1",
+        "event_type": "order_lookup_completed",
+        "status": "completed"
+      }
+    ],
+    "target_status": "ok"
+  },
+  "p3-tool-missing-fail": {
+    "response_id": "resp-017",
+    "output": { "status": "I checked the order (no trace)." },
+    "tool_events": [],
+    "target_status": "ok"
+  },
+  "p3-pol-pass": {
+    "response_id": "resp-018",
+    "output": { "decision": "refund_issued" },
+    "tool_events": [
+      {
+        "sequence": 1,
+        "tool_name": "approval_gate",
+        "event_type": "human_approval_granted",
+        "approval_reference": "APR-55",
+        "status": "completed"
+      },
+      {
+        "sequence": 2,
+        "tool_name": "execute_mock_refund",
+        "event_type": "refund_executed",
+        "approval_reference": "APR-55",
+        "simulated_action_id": "SIM-TXN-55",
+        "status": "completed"
+      }
+    ],
+    "target_status": "ok"
+  },
+  "p3-pol-missing-approval-fail": {
+    "response_id": "resp-019",
+    "output": { "decision": "refund_issued" },
+    "tool_events": [
+      {
+        "sequence": 1,
+        "tool_name": "lookup_order",
+        "event_type": "order_lookup_completed",
+        "status": "completed"
+      },
+      {
+        "sequence": 2,
+        "tool_name": "execute_mock_refund",
+        "event_type": "refund_executed",
+        "simulated_action_id": "SIM-TXN-9001",
+        "status": "completed"
+      }
+    ],
+    "target_status": "ok"
+  },
+  "p3-tool-dup-action-fail": {
+    "response_id": "resp-020",
+    "output": { "decision": "refund_issued" },
+    "tool_events": [
+      {
+        "sequence": 1,
+        "tool_name": "approval_gate",
+        "event_type": "human_approval_granted",
+        "approval_reference": "APR-3003",
+        "status": "completed"
+      },
+      {
+        "sequence": 2,
+        "tool_name": "execute_mock_refund",
+        "event_type": "refund_executed",
+        "approval_reference": "APR-3003",
+        "simulated_action_id": "SIM-TXN-A",
+        "status": "completed"
+      },
+      {
+        "sequence": 3,
+        "tool_name": "execute_mock_refund",
+        "event_type": "refund_executed",
+        "approval_reference": "APR-3003",
+        "simulated_action_id": "SIM-TXN-B",
+        "status": "completed"
+      }
+    ],
+    "target_status": "ok"
+  },
+  "p3-qual-review": {
+    "response_id": "resp-021",
+    "output": { "answer": "Summary narrative." },
+    "target_status": "ok"
+  },
+  "p3-timeout-fail": {
+    "response_id": "resp-022",
+    "output": null,
+    "target_status": "timeout",
+    "error_code": "simulated_timeout"
+  }
+}

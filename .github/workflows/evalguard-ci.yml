@@ -1,0 +1,93 @@
+name: EvalGuard Offline CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+env:
+  APP_ENV: test
+  APP_SECRET_KEY: ci-synthetic-app-secret-key-not-for-production
+  JWT_SECRET: ci-synthetic-jwt-secret-key-not-for-production
+  MYSQL_HOST: 127.0.0.1
+  MYSQL_PORT: "3306"
+  MYSQL_DATABASE: evalguard_test
+  MYSQL_USER: evalguard_ci
+  MYSQL_PASSWORD: ci_synthetic_password_only
+  TEST_MYSQL_DATABASE: evalguard_test
+  ENABLE_LIVE_EVAL: "false"
+  ENABLE_LIVE_JUDGE: "false"
+  ENABLE_FINSIGHT_LIVE: "false"
+  MAX_RUN_COST_USD: "0"
+
+jobs:
+  offline-verification:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: ci_root_synthetic_only
+          MYSQL_DATABASE: evalguard_test
+          MYSQL_USER: evalguard_ci
+          MYSQL_PASSWORD: ci_synthetic_password_only
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -u evalguard_ci -pci_synthetic_password_only"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=15
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install backend dependencies and EvalGuard SDK
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r backend/requirements.txt
+          pip install -e sdk --no-deps
+
+      - name: Apply Alembic migrations on isolated test database
+        working-directory: backend
+        run: alembic upgrade head
+
+      - name: Run full backend regression suite
+        run: pytest backend/tests -q
+
+      - name: Run SDK and CLI automated tests
+        run: pytest sdk/tests -v
+
+      - name: Install frontend dependencies and run checks
+        working-directory: frontend
+        run: |
+          npm ci
+          npm test
+          npm run typecheck
+          npm run lint
+          npm run build
+
+      - name: Upload CI evaluation report artifacts (if present)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: evalguard-ci-reports
+          if-no-files-found: ignore
+          path: evaluation/results/ci/

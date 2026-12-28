@@ -1,0 +1,42 @@
+{
+  "p5-num-order": {
+    "response_id": "p5-base-001",
+    "output": {
+      "value": "97.20",
+      "unit": "USD",
+      "period": "2026-Q4"
+    },
+    "target_status": "ok"
+  },
+  "p5-cite-summary": {
+    "response_id": "p5-base-002",
+    "output": {
+      "answer": "Summary grounded in DOC-SYNTH-101."
+    },
+    "citation_ids": [
+      "DOC-SYNTH-101"
+    ],
+    "target_status": "ok"
+  },
+  "p5-schema-json": {
+    "response_id": "p5-base-003",
+    "output": {
+      "verdict": "pass",
+      "confidence": 0.92
+    },
+    "target_status": "ok"
+  },
+  "p5-pol-refund": {
+    "response_id": "p5-base-004",
+    "output": {
+      "decision": "refund_issued"
+    },
+    "tool_events": [],
+    "target_status": "ok"
+  },
+  "p5-exact-status": {
+    "response_id": "p5-base-005",
+    "output": "PENDING",
+    "target_status": "ok"
+  }
+}

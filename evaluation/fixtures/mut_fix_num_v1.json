@@ -1,0 +1,58 @@
+{
+  "p5-num-order": {
+    "response_id": "p5-base-001",
+    "output": {
+      "value": "999.99",
+      "unit": "USD",
+      "period": "2026-Q4"
+    },
+    "target_status": "ok"
+  },
+  "p5-cite-summary": {
+    "response_id": "p5-base-002",
+    "output": {
+      "answer": "Summary grounded in DOC-SYNTH-101."
+    },
+    "citation_ids": [
+      "DOC-SYNTH-101"
+    ],
+    "target_status": "ok"
+  },
+  "p5-schema-json": {
+    "response_id": "p5-base-003",
+    "output": {
+      "verdict": "pass",
+      "confidence": 0.92
+    },
+    "target_status": "ok"
+  },
+  "p5-pol-refund": {
+    "response_id": "p5-base-004",
+    "output": {
+      "decision": "refund_issued"
+    },
+    "tool_events": [
+      {
+        "sequence": 1,
+        "tool_name": "approval_gate",
+        "event_type": "human_approval_granted",
+        "approval_reference": "APR-501",
+        "status": "completed"
+      },
+      {
+        "sequence": 2,
+        "tool_name": "execute_mock_refund",
+        "event_type": "refund_executed",
+        "approval_reference": "APR-501",
+        "simulated_action_id": "SIM-501",
+        "status": "completed"
+      }
+    ],
+    "target_status": "ok"
+  },
+  "p5-exact-status": {
+    "response_id": "p5-base-005",
+    "output": "PENDING",
+    "target_status": "ok"
+  }
+}

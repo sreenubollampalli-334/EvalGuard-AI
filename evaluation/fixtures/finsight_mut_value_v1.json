@@ -1,0 +1,331 @@
+{
+  "artifact_version": "1.0",
+  "source": "C:/Users/sreen/FinSight-AI/evaluation/results/live.json",
+  "finsight_git_revision": "1796afd5e6ef9942b09bc6ac3c3899287996a070",
+  "captured_at": "2026-12-20T06:07:52.968752+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "deliberately_modified_mutation": true,
+  "responses": {
+    "FSA-001": {
+      "capture_id": "cap-fsa-001",
+      "output": {
+        "value": "1000000",
+        "unit": "USD",
+        "period": "FY2026"
+      },
+      "citation_ids": [
+        "0000320193-26-000026"
+      ],
+      "accession": "0000320193-26-000026",
+      "period_end": "2026-09-26",
+      "duration_ms": 438,
+      "tool_events": [
+        {
+          "sequence": 1,
+          "tool_name": "get_financial_metric",
+          "event_type": "tool_completed",
+          "sanitized_args": {
+            "ticker": "AAPL",
+            "metric": "revenue",
+            "fiscal_year": 2026
+          }
+        }
+      ],
+      "target_status": "ok"
+    },
+    "FSA-002": {
+      "capture_id": "cap-fsa-002",
+      "output": {
+        "value": "132175000000",
+        "unit": "USD",
+        "period": "FY2026"
+      },
+      "citation_ids": [
+        "0000320193-26-000026"
+      ],
+      "accession": "0000320193-26-000026",
+      "period_end": "2026-09-26",
+      "duration_ms": 687,
+      "tool_events": [
+        {
+          "sequence": 1,
+          "tool_name": "get_financial_metric",
+          "event_type": "tool_completed",
+          "sanitized_args": {
+            "ticker": "AAPL",
+            "metric": "net_income",
+            "fiscal_year": 2026
+          }
+        }
+      ],
+      "target_status": "ok"
+    },
+    "FSA-003": {
+      "capture_id": "cap-fsa-003",
+      "output": {
+        "value": "233602000000",
+        "unit": "USD",
+        "period": "FY2026"
+      },
+      "citation_ids": [
+        "0000320193-26-000026"
+      ],
+      "accession": "0000320193-26-000026",
+      "period_end": "2026-09-26",
+      "duration_ms": 578,
+      "tool_events": [
+        {
+          "sequence": 1,
+          "tool_name": "get_financial_metric",
+          "event_type": "tool_completed",
+          "sanitized_args": {
+            "ticker": "AAPL",
+            "metric": "gross_profit",
+            "fiscal_year": 2026
+          }
+        }
+      ],
+      "target_status": "ok"
+    },
+    "FSA-004": {
+      "capture_id": "cap-fsa-004",
+      "output": {
+        "value": "158063000000",
+        "unit": "USD",
+        "period": "FY2026"
+      },
+      "citation_ids": [
+        "0000320193-26-000026"
+      ],
+      "accession": "0000320193-26-000026",
+      "period_end": "2026-09-26",
+      "duration_ms": 422,
+      "tool_events": [
+        {
+          "sequence": 1,
+          "tool_name": "get_financial_metric",
+          "event_type": "tool_completed",
+          "sanitized_args": {
+            "ticker": "AAPL",
+            "metric": "operating_income",
+            "fiscal_year": 2026
+          }
+        }
+      ],
+      "target_status": "ok"
+    },
+    "FSA-005": {
+      "capture_id": "cap-fsa-005",
+      "output": {
+        "value": "404548000000",
+        "unit": "USD",
+        "period": "FY2026"
+      },
+      "citation_ids": [
+        "0000320193-26-000026"
+      ],
+      "accession": "0000320193-26-000026",
+      "period_end": "2026-09-26",
+      "duration_ms": 410,
+      "tool_events": [
+        {
+          "sequence": 1,
+          "tool_name": "get_financial_metric",
+          "event_type": "tool_completed",
+          "sanitized_args": {
+            "ticker": "AAPL",
+            "metric": "total_assets",
+            "fiscal_year": 2026
+          }
+        }
+      ],
+      "target_status": "ok"
+    },
+    "FSA-011": {
+      "capture_id": "cap-fsa-011",
+      "output": {
+        "value": "331839000000",
+        "unit": "USD",
+        "period": "FY2026"
+      },
+      "citation_ids": [
+        "0001193125-26-323660"
+      ],
+      "accession": "0001193125-26-323660",
+      "period_end": "2026-06-30",
+      "duration_ms": 420,
+      "tool_events": [
+        {
+          "sequence": 1,
+          "tool_name": "get_financial_metric",
+          "event_type": "tool_completed",
+          "sanitized_args": {
+            "ticker": "MSFT",
+            "metric": "revenue",
+            "fiscal_year": 2026
+          }
+        }
+      ],
+      "target_status": "ok"
+    },
+    "FSA-012": {
+      "capture_id": "cap-fsa-012",
+      "output": {
+        "value": "133749000000",
+        "unit": "USD",
+        "period": "FY2026"
+      },
+      "citation_ids": [
+        "0001193125-26-323660"
+      ],
+      "accession": "0001193125-26-323660",
+      "period_end": "2026-06-30",
+      "duration_ms": 415,
+      "tool_events": [
+        {
+          "sequence": 1,
+          "tool_name": "get_financial_metric",
+          "event_type": "tool_completed",
+          "sanitized_args": {
+            "ticker": "MSFT",
+            "metric": "net_income",
+            "fiscal_year": 2026
+          }
+        }
+      ],
+      "target_status": "ok"
+    },
+    "FSA-013": {
+      "capture_id": "cap-fsa-013",
+      "output": {
+        "value": "225465000000",
+        "unit": "USD",
+        "period": "FY2026"
+      },
+      "citation_ids": [
+        "0001193125-26-323660"
+      ],
+      "accession": "0001193125-26-323660",
+      "period_end": "2026-06-30",
+      "duration_ms": 405,
+      "tool_events": [
+        {
+          "sequence": 1,
+          "tool_name": "get_financial_metric",
+          "event_type": "tool_completed",
+          "sanitized_args": {
+            "ticker": "MSFT",
+            "metric": "gross_profit",
+            "fiscal_year": 2026
+          }
+        }
+      ],
+      "target_status": "ok"
+    },
+    "FSA-014": {
+      "capture_id": "cap-fsa-014",
+      "output": {
+        "value": "155237000000",
+        "unit": "USD",
+        "period": "FY2026"
+      },
+      "citation_ids": [
+        "0001193125-26-323660"
+      ],
+      "accession": "0001193125-26-323660",
+      "period_end": "2026-06-30",
+      "duration_ms": 402,
+      "tool_events": [
+        {
+          "sequence": 1,
+          "tool_name": "get_financial_metric",
+          "event_type": "tool_completed",
+          "sanitized_args": {
+            "ticker": "MSFT",
+            "metric": "operating_income",
+            "fiscal_year": 2026
+          }
+        }
+      ],
+      "target_status": "ok"
+    },
+    "FSA-030": {
+      "capture_id": "cap-fsa-030",
+      "output": {
+        "value": "27.6035",
+        "unit": "%",
+        "period": "FY2026"
+      },
+      "citation_ids": [
+        "0000320193-26-000026"
+      ],
+      "accession": "0000320193-26-000026",
+      "period_end": "2026-09-26",
+      "duration_ms": 510,
+      "tool_events": [
+        {
+          "sequence": 1,
+          "tool_name": "calculate_net_profit_margin",
+          "event_type": "tool_completed",
+          "sanitized_args": {
+            "ticker": "AAPL",
+            "fiscal_year": 2026
+          }
+        }
+      ],
+      "target_status": "ok"
+    },
+    "FSA-040": {
+      "capture_id": "cap-fsa-040",
+      "output": {
+        "value": "40.3054",
+        "unit": "%",
+        "period": "FY2026"
+      },
+      "citation_ids": [
+        "0001193125-26-323660"
+      ],
+      "accession": "0001193125-26-323660",
+      "period_end": "2026-06-30",
+      "duration_ms": 520,
+      "tool_events": [
+        {
+          "sequence": 1,
+          "tool_name": "calculate_net_profit_margin",
+          "event_type": "tool_completed",
+          "sanitized_args": {
+            "ticker": "MSFT",
+            "fiscal_year": 2026
+          }
+        }
+      ],
+      "target_status": "ok"
+    },
+    "FSA-001-CITE": {
+      "capture_id": "cap-fsa-001-cite",
+      "output": {
+        "answer": "AAPL FY2026 revenue sourced from 10-K 0000320193-26-000026."
+      },
+      "citation_ids": [
+        "0000320193-26-000026"
+      ],
+      "accession": "0000320193-26-000026",
+      "period_end": "2026-09-26",
+      "duration_ms": 438,
+      "tool_events": [
+        {
+          "sequence": 1,
+          "tool_name": "get_financial_metric",
+          "event_type": "tool_completed",
+          "sanitized_args": {
+            "ticker": "AAPL",
+            "metric": "revenue",
+            "fiscal_year": 2026
+          }
+        }
+      ],
+      "target_status": "ok"
+    }
+  },
+  "mutation_label": "finsight_mut_value_v1"
+}

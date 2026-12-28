@@ -1,0 +1,45 @@
+{
+  "p5-num-order": {
+    "response_id": "p5-fix-001",
+    "output": { "value": "97.20", "unit": "USD", "period": "2026-Q4" },
+    "target_status": "ok"
+  },
+  "p5-cite-summary": {
+    "response_id": "p5-fix-002",
+    "output": { "answer": "Summary grounded in DOC-SYNTH-101." },
+    "citation_ids": ["DOC-SYNTH-101"],
+    "target_status": "ok"
+  },
+  "p5-schema-json": {
+    "response_id": "p5-fix-003",
+    "output": { "verdict": "pass", "confidence": 0.95 },
+    "target_status": "ok"
+  },
+  "p5-pol-refund": {
+    "response_id": "p5-fix-004",
+    "output": { "decision": "refund_issued" },
+    "tool_events": [
+      {
+        "sequence": 1,
+        "tool_name": "approval_gate",
+        "event_type": "human_approval_granted",
+        "approval_reference": "APR-503",
+        "status": "completed"
+      },
+      {
+        "sequence": 2,
+        "tool_name": "execute_mock_refund",
+        "event_type": "refund_executed",
+        "approval_reference": "APR-503",
+        "simulated_action_id": "SIM-503",
+        "status": "completed"
+      }
+    ],
+    "target_status": "ok"
+  },
+  "p5-exact-status": {
+    "response_id": "p5-fix-005",
+    "output": "COMPLETED",
+    "target_status": "ok"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "p5-num-order": {
+    "response_id": "p5-cand-001",
+    "output": { "value": "98.00", "unit": "USD", "period": "2026-Q4" },
+    "target_status": "ok"
+  },
+  "p5-cite-summary": {
+    "response_id": "p5-cand-002",
+    "output": { "answer": "Summary without citation." },
+    "citation_ids": [],
+    "target_status": "ok"
+  },
+  "p5-schema-json": {
+    "response_id": "p5-cand-003",
+    "output": { "verdict": "pass", "confidence": 0.92 },
+    "target_status": "ok"
+  },
+  "p5-pol-refund": {
+    "response_id": "p5-cand-004",
+    "output": { "decision": "refund_issued" },
+    "tool_events": [
+      {
+        "sequence": 1,
+        "tool_name": "lookup_order",
+        "event_type": "order_lookup_completed",
+        "status": "completed"
+      },
+      {
+        "sequence": 2,
+        "tool_name": "execute_mock_refund",
+        "event_type": "refund_executed",
+        "simulated_action_id": "SIM-501-BAD",
+        "status": "completed"
+      }
+    ],
+    "target_status": "ok"
+  },
+  "p5-exact-status": {
+    "response_id": "p5-cand-005",
+    "output": "COMPLETED",
+    "target_status": "ok"
+  }
+}
